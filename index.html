@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABERNS - Minecraft Clan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f0f23;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .logo {
+            font-size: 72px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+        }
+
+        .logo-blue {
+            color: #007bff;
+        }
+
+        .logo-red {
+            color: #dc3545;
+        }
+
+        .description {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .section {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 28px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .video-container {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .video-container iframe {
+            border-radius: 8px;
+        }
+
+        .server-list {
+            list-style: none;
+            margin: 0;
+        }
+
+        .server-item {
+            background: #16213e;
+            padding: 15px 20px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .server-item:hover {
+            background: #1e2d4d;
+            transform: translateX(5px);
+            border-left-color: #dc3545;
+        }
+
+        .server-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+
+        .server-type {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .dropdown {
+            margin-top: 20px;
+        }
+
+        .dropdown-button {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-button:hover {
+            background: #0056b3;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .dropdown-content.open {
+            max-height: 500px;
+        }
+
+        .member {
+            background: #16213e;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e0e0e0;
+        }
+
+        .member-role {
+            background: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .member-role.admin {
+            background: #ffc107;
+            color: #000;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-blue">ABE</span><span class="logo-red">RNS</span>
+            </div>
+            <div class="description">Group sa mga buang.</div>
+        </header>
+
+        <div class="section">
+            <h2>Featured Video</h2>
+            <div class="video-container">
+                <iframe 
+                    width="100%" 
+                    height="400" 
+                    src="https://www.youtube.com/embed/wYO9PeVjT4s" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>MC Servers Where We're Always Online</h2>
+            <div class="dropdown">
+                <button class="dropdown-button" onclick="toggleServersDropdown()">
+                    <span>View Servers</span>
+                    <span class="dropdown-arrow" id="serverArrow">▼</span>
+                </button>
+                <div class="dropdown-content" id="serversDropdown">
+                    <div style="padding-top: 15px;">
+                        <ul class="server-list">
+                            <li class="server-item" onclick="copyServer('mc.mineland.net')">
+                                <div class="server-name">mc.mineland.net</div>
+                                <div class="server-type">Minecraft Server</div>
+                            </li>
+                            <li class="server-item" onclick="copyServer('mc.mineberry.org')">
+                                <div class="server-name">mc.mineberry.org</div>
+                                <div class="server-type">Minecraft Server</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Clan Members</h2>
+            <div class="dropdown">
+                <button class="dropdown-button" onclick="toggleMembersDropdown()">
+                    <span>View Members</span>
+                    <span class="dropdown-arrow" id="memberArrow">▼</span>
+                </button>
+                <div class="dropdown-content" id="membersDropdown">
+                    <div style="padding-top: 15px;">
+                        <div class="member">
+                            <span class="member-name">7r580</span>
+                            <span class="member-role admin">Admin of Clan</span>
+                        </div>
+                        <div class="member">
+                            <span class="member-name">ROLDY</span>
+                            <span class="member-role">Member</span>
+                        </div>
+                        <div class="member">
+                            <span class="member-name">baynoc19</span>
+                            <span class="member-role">Member</span>
+                        </div>
+                        <div class="member">
+                            <span class="member-name">jojonipre</span>
+                            <span class="member-role">Member</span>
+                        </div>
+                        <div class="member">
+                            <span class="member-name">Disalp5</span>
+                            <span class="member-role">Member</span>
+                        </div>
+                        <div class="member">
+                            <span class="member-name">Smurf_Cat</span>
+                            <span class="member-role">Member</span>
+                        </div>
+                        <div class="member">
+                            <span class="member-name">ItzZyann</span>
+                            <span class="member-role">Member</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 ABERNS Clan - Minecraft Gaming Community</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleServersDropdown() {
+            const dropdown = document.getElementById('serversDropdown');
+            const arrow = document.getElementById('serverArrow');
+            dropdown.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        function toggleMembersDropdown() {
+            const dropdown = document.getElementById('membersDropdown');
+            const arrow = document.getElementById('memberArrow');
+            dropdown.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        function copyServer(server) {
+            navigator.clipboard.writeText(server).then(() => {
+                alert('Server address copied: ' + server);
+            }).catch(() => {
+                alert('Server: ' + server);
+            });
+        }
+    </script>
+</body>
+</html>
